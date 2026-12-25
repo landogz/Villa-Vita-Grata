@@ -2,24 +2,47 @@ window.VillaVita = window.VillaVita || {};
 
 (function () {
   const navItems = [
-    { href: "#about", label: "About", id: "about" },
-    { href: "#stay", label: "Stay", id: "stay" },
-    { href: "#amenities", label: "Amenities", id: "amenities" },
-    { href: "#gallery", label: "Gallery", id: "gallery" },
-    { href: "#location", label: "Location", id: "location" },
-    { href: "#inquire", label: "Inquire", id: "inquire" },
+    { href: "index.html", label: "Home", id: "home" },
+    { href: "pages/about.html", label: "About", id: "about" },
+    { href: "pages/rooms.html", label: "Rooms", id: "rooms" },
+    { href: "pages/amenities.html", label: "Amenities", id: "amenities" },
+    { href: "pages/dining.html", label: "Dining", id: "dining" },
+    { href: "pages/gallery.html", label: "Gallery", id: "gallery" },
+    { href: "pages/location.html", label: "Location", id: "location" },
+    { href: "pages/contact.html", label: "Contact", id: "contact" },
   ];
+
+  function currentPage() {
+    return document.body.getAttribute("data-page") || "home";
+  }
 
   function headerHtml() {
     const cfg = window.VillaVita.config;
     const asset = window.VillaVita.asset;
+    const page = window.VillaVita.page;
+    const isHome = currentPage() === "home";
+    const headerClass = isHome
+      ? "sticky top-0 z-50 border-b border-white/10 bg-clay-dark/85 pt-[env(safe-area-inset-top)] text-white backdrop-blur-md"
+      : "sticky top-0 z-50 border-b border-line bg-cream/95 pt-[env(safe-area-inset-top)] text-ink backdrop-blur-md";
 
     const desktopLinks = navItems
       .map(function (item) {
+        const active = currentPage() === item.id;
+        const color = isHome
+          ? active
+            ? "text-white"
+            : "text-white/80 hover:text-white"
+          : active
+            ? "text-clay"
+            : "text-ink/80 hover:text-clay";
         return (
-          '<a class="text-sm font-medium text-ink/80 hover:text-clay" href="' +
-          item.href +
-          '">' +
+          '<a class="text-sm font-medium ' +
+          color +
+          '" href="' +
+          page(item.href) +
+          '"' +
+          (active ? ' aria-current="page"' : "") +
+          ">" +
           item.label +
           "</a>"
         );
@@ -28,10 +51,15 @@ window.VillaVita = window.VillaVita || {};
 
     const mobileLinks = navItems
       .map(function (item) {
+        const active = currentPage() === item.id;
         return (
-          '<a class="block rounded-2xl px-4 py-3 text-base font-medium text-ink hover:bg-terracotta-soft" href="' +
-          item.href +
-          '">' +
+          '<a class="block rounded-2xl px-4 py-3 text-base font-medium ' +
+          (active ? "bg-terracotta-soft text-clay" : "text-ink hover:bg-terracotta-soft") +
+          '" href="' +
+          page(item.href) +
+          '"' +
+          (active ? ' aria-current="page"' : "") +
+          ">" +
           item.label +
           "</a>"
         );
@@ -40,29 +68,43 @@ window.VillaVita = window.VillaVita || {};
 
     return (
       '<a class="skip-link" href="#main">Skip to content</a>' +
-      '<header class="sticky top-0 z-50 border-b border-line bg-cream/95 pt-[env(safe-area-inset-top)] text-ink backdrop-blur-md">' +
+      '<header class="' +
+      headerClass +
+      '">' +
       '<div class="container-page flex min-h-16 items-center justify-between gap-3 py-2">' +
-      '<a class="flex min-h-11 items-center gap-3" href="#home">' +
+      '<a class="flex min-h-11 items-center gap-3" href="' +
+      page("index.html") +
+      '">' +
       '<img class="h-12 w-12 rounded-full bg-white object-cover" src="' +
       asset("assets/images/logo.jpg") +
       '" alt="' +
       cfg.name +
       ' logo">' +
       '<span class="hidden sm:block">' +
-      '<span class="block font-display text-lg leading-none text-clay">Villa Vita Grata</span>' +
-      '<span class="mt-1 block text-[11px] uppercase tracking-[0.18em] text-muted">Botolan, Zambales</span></span></a>' +
-      '<nav class="hidden items-center gap-5 lg:flex" aria-label="Primary">' +
+      '<span class="block font-display text-lg leading-none ' +
+      (isHome ? "text-white" : "text-clay") +
+      '">Villa Vita Grata</span>' +
+      '<span class="mt-1 block text-[11px] uppercase tracking-[0.18em] ' +
+      (isHome ? "text-white/70" : "text-muted") +
+      '">Botolan, Zambales</span></span></a>' +
+      '<nav class="hidden items-center gap-5 xl:flex" aria-label="Primary">' +
       desktopLinks +
       "</nav>" +
       '<div class="flex items-center gap-2">' +
-      '<a class="btn-primary hidden sm:inline-flex" href="#inquire">Inquire</a>' +
-      '<button class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-line text-clay lg:hidden" type="button" id="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">' +
+      '<a class="btn-primary hidden sm:inline-flex" href="' +
+      page("pages/book.html") +
+      '">Book Now</a>' +
+      '<button class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border xl:hidden ' +
+      (isHome ? "border-white/30 text-white" : "border-line text-clay") +
+      '" type="button" id="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">' +
       '<svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>' +
       "</button></div></div>" +
-      '<div class="hidden border-t border-line bg-cream lg:hidden" id="mobile-menu">' +
+      '<div class="hidden border-t border-line bg-cream xl:hidden" id="mobile-menu">' +
       '<nav class="container-page flex flex-col gap-1 py-4" aria-label="Mobile">' +
       mobileLinks +
-      '<a class="btn-primary mt-3" href="#inquire">Inquire</a>' +
+      '<a class="btn-primary mt-3" href="' +
+      page("pages/book.html") +
+      '">Book Now</a>' +
       '<a class="btn-outline mt-2" href="' +
       cfg.phoneHref +
       '">Call ' +
@@ -74,8 +116,9 @@ window.VillaVita = window.VillaVita || {};
   function footerHtml() {
     const cfg = window.VillaVita.config;
     const asset = window.VillaVita.asset;
+    const page = window.VillaVita.page;
     return (
-      '<footer class="bg-clay-dark text-white">' +
+      '<footer class="mt-16 bg-clay-dark text-white">' +
       '<div class="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">' +
       "<div>" +
       '<img class="mb-4 h-16 w-16 rounded-full bg-white object-cover" src="' +
@@ -121,8 +164,12 @@ window.VillaVita = window.VillaVita || {};
       "</a></div>" +
       "<div>" +
       '<p class="text-xs font-semibold uppercase tracking-[0.18em] text-white/60">Explore</p>' +
-      '<a class="mt-3 block min-h-11 text-sm hover:underline" href="#stay">Rooms and villa</a>' +
-      '<a class="block min-h-11 text-sm hover:underline" href="#gallery">Photo gallery</a>' +
+      '<a class="mt-3 block min-h-11 text-sm hover:underline" href="' +
+      page("pages/rooms.html") +
+      '">Rooms and villa</a>' +
+      '<a class="block min-h-11 text-sm hover:underline" href="' +
+      page("pages/gallery.html") +
+      '">Photo gallery</a>' +
       '<a class="block min-h-11 text-sm hover:underline" href="' +
       cfg.facebook +
       '" target="_blank" rel="noopener noreferrer">Facebook</a>' +
@@ -153,12 +200,6 @@ window.VillaVita = window.VillaVita || {};
 
     toggle.addEventListener("click", function () {
       setOpen(menu.classList.contains("hidden"));
-    });
-
-    menu.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", function () {
-        setOpen(false);
-      });
     });
 
     document.addEventListener("keydown", function (event) {

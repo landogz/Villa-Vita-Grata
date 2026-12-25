@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Location | Villa Vita Grata</title>
+  <meta name="description" content="Find Villa Vita Grata at Purok 7, Tampo, Botolan, Zambales. Check-in 2:00 PM to 10:00 PM, check-out 11:00 AM.">
+  <meta name="theme-color" content="#7c2d12">
+  <link rel="icon" href="../assets/images/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/app.css">
+</head>
+<body data-page="location">
+  <div id="site-header"></div>
+  <main id="main">
+    <section class="bg-clay-dark py-16 text-white">
+      <div class="container-page">
+        <p class="section-kicker text-white/80">Location</p>
+        <h1 class="font-display text-4xl sm:text-5xl">Tampo, Botolan, Zambales</h1>
+      </div>
+    </section>
+    <section class="container-page grid gap-10 py-16 lg:grid-cols-2">
+      <div>
+        <h2 class="section-title">How to find us</h2>
+        <p class="mt-5 leading-7 text-muted">Purok 7, Tampo, Botolan, 2202 Zambales</p>
+        <p class="mt-2 text-muted">Plus code 72RG+38 Botolan, Zambales</p>
+        <p class="mt-4 leading-7 text-muted">Most guests arrive by private car. Clark International Airport is the nearest major airport. Call 0969 644 7214 if you need help with directions.</p>
+        <div class="mt-8 grid gap-4 sm:grid-cols-2">
+          <div class="card p-5"><p class="text-sm text-muted">Check-in</p><p class="mt-1 font-display text-2xl text-clay">2:00 PM</p><p class="mt-1 text-sm text-muted">Until 10:00 PM</p></div>
+          <div class="card p-5"><p class="text-sm text-muted">Check-out</p><p class="mt-1 font-display text-2xl text-clay">11:00 AM</p></div>
+        </div>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a class="btn-primary" id="villa-map-link" href="https://www.google.com/maps/search/?api=1&query=Villa+Vita+Grata+Botolan+Zambales" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
+          <a class="btn-outline" href="tel:+639696447214">Call for directions</a>
+        </div>
+      </div>
+      <div class="card min-h-80 overflow-hidden">
+        <iframe class="h-80 w-full min-h-80 lg:h-full" id="villa-map" title="Map of Villa Vita Grata in Botolan, Zambales" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="../assets/js/vendor/axios.min.js"></script>
+  <script src="../assets/js/shared/paths.js"></script>
+  <script src="../assets/js/shared/data.js"></script>
+  <script src="../assets/js/shared/toast.js"></script>
+  <script src="../assets/js/shared/layout.js"></script>
+  <script src="../assets/js/modules/map/index.js"></script>
+  <script src="../assets/js/boot.js"></script>
+</body>
+</html>

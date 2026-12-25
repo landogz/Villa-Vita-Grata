@@ -1,8 +1,20 @@
 # Villa Vita Grata
 
-Static single-page website for Villa Vita Grata in Purok 7, Tampo, Botolan, Zambales.
+Static multi-page website for Villa Vita Grata in Purok 7, Tampo, Botolan, Zambales.
 
 Publish with GitHub Pages from the repository root. `index.html` is the homepage.
+
+## Pages
+
+- Home
+- About
+- Rooms
+- Amenities
+- Dining
+- Gallery
+- Location
+- Book
+- Contact
 
 ## Local preview
 
